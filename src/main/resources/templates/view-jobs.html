@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Jobs - DevDolphins</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="brand">🐬 DevDolphins Jobs</div>
+    <div class="nav-links">
+        <a th:href="@{/jobs}" class="active">View Jobs</a>
+        <a th:href="@{/post-job}" class="btn-post">Post a Job</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 class="page-title">Open Positions</h2>
+
+    <div th:if="${jobs.isEmpty()}" class="empty-state">
+        <p>No jobs posted yet. <a th:href="@{/post-job}">Be the first to post!</a></p>
+    </div>
+
+    <div class="job-grid">
+        <div class="job-card" th:each="job : ${jobs}">
+            <div class="job-header">
+                <h3 th:text="${job.title}">Job Title</h3>
+                <span class="badge" th:text="${job.type}">Full-time</span>
+            </div>
+            <p class="company" th:text="${job.company}">Company Name</p>
+            <p class="location">📍 <span th:text="${job.location}">Location</span></p>
+            <p class="experience">🎯 <span th:text="${job.experience}">Experience</span></p>
+            <p class="salary" th:if="${job.salary != null and !job.salary.isEmpty()}">
+                💰 <span th:text="${job.salary}">Salary</span>
+            </p>
+            <p class="description" th:text="${job.description}">Description</p>
+            <p class="posted-date">Posted: <span th:text="${job.postedDate}">Date</span></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

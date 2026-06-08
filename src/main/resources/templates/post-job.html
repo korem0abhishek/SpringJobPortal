@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Post a Job - DevDolphins</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="brand">🐬 DevDolphins Jobs</div>
+    <div class="nav-links">
+        <a th:href="@{/jobs}">View Jobs</a>
+        <a th:href="@{/post-job}" class="btn-post active">Post a Job</a>
+    </div>
+</nav>
+
+<div class="container form-container">
+    <h2 class="page-title">Post a New Job</h2>
+
+    <form th:action="@{/post-job}" th:object="${job}" method="post" class="job-form">
+
+        <div class="form-group">
+            <label>Job Title *</label>
+            <input type="text" th:field="*{title}" placeholder="e.g. Java Backend Developer" required/>
+        </div>
+
+        <div class="form-group">
+            <label>Company Name *</label>
+            <input type="text" th:field="*{company}" placeholder="e.g. [Company name pvt ltd] Pvt Ltd" required/>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Location *</label>
+                <input type="text" th:field="*{location}" placeholder="e.g. Hyderabad, Remote" required/>
+            </div>
+            <div class="form-group">
+                <label>Job Type *</label>
+                <select th:field="*{type}" required>
+                    <option value="">Select Type</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Contract">Contract</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Experience Required</label>
+                <select th:field="*{experience}">
+                    <option value="">Select Experience</option>
+                    <option value="Fresher">Fresher</option>
+                    <option value="0-1 Years">0-1 Years</option>
+                    <option value="1-3 Years">1-3 Years</option>
+                    <option value="3-5 Years">3-5 Years</option>
+                    <option value="5+ Years">5+ Years</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Salary (optional)</label>
+                <input type="text" th:field="*{salary}" placeholder="e.g. ₹4-6 LPA"/>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Job Description *</label>
+            <textarea th:field="*{description}" rows="5"
+                      placeholder="Describe responsibilities, skills required..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">🚀 Post Job</button>
+    </form>
+</div>
+</body>
+</html>

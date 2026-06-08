@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>DevDolphins Job Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="brand">🐬 DevDolphins Jobs</div>
+    <div class="nav-links">
+        <a th:href="@{/jobs}">View Jobs</a>
+        <a th:href="@{/post-job}" class="btn-post">Post a Job</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Find Your Next Opportunity</h1>
+    <p>Powered by DevDolphins · Built for Dreamers</p>
+    <div class="hero-actions">
+        <a th:href="@{/jobs}" class="btn-primary">Browse Jobs</a>
+        <a th:href="@{/post-job}" class="btn-secondary">Post a Job</a>
+    </div>
+</div>
+</body>
+</html>
